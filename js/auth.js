@@ -30,10 +30,10 @@ document.addEventListener("DOMContentLoaded", () => {
                 return;
             }
 
-            // Guardar registro en la "base de datos" local
+            // Guardar registro
             localStorage.setItem(`curp_${curp}`, "registrado");
             
-            // Auto-login: Guardamos la sesión activa
+            // ¡NUEVO! Iniciar sesión automáticamente
             localStorage.setItem("usuario_actual", curp);
 
             mensaje.className = "mensaje-exito";
