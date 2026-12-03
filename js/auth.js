@@ -26,15 +26,21 @@ document.addEventListener("DOMContentLoaded", () => {
 
             if (localStorage.getItem(`curp_${curp}`)) {
                 mensaje.className = "mensaje-error";
-                mensaje.innerHTML = '⚠️ Esta CURP ya está registrada. <br><a href="login.html" style="color: #0f2b5a;">Ir a Iniciar Sesión</a>';
+                mensaje.innerHTML = '⚠️ Esta CURP ya está registrada. <br><a href="login.html" style="color: #6B1D2F;">Ir a Iniciar Sesión</a>';
                 return;
             }
 
+            // Guardar registro en la "base de datos" local
             localStorage.setItem(`curp_${curp}`, "registrado");
-            mensaje.className = "mensaje-exito";
-            mensaje.textContent = "✅ ¡CURP registrada con éxito! Redirigiendo...";
             
-            setTimeout(() => window.location.href = "login.html", 1500);
+            // Auto-login: Guardamos la sesión activa
+            localStorage.setItem("usuario_actual", curp);
+
+            mensaje.className = "mensaje-exito";
+            mensaje.textContent = "✅ ¡CURP registrada con éxito! Entrando a la plataforma...";
+            
+            // Redirigir directo al dashboard
+            setTimeout(() => window.location.href = "dashboard.html", 1500);
         });
     }
 
@@ -59,7 +65,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             if (!localStorage.getItem(`curp_${curp}`)) {
                 mensaje.className = "mensaje-error";
-                mensaje.innerHTML = '⚠️ Esta CURP no está registrada. <br><a href="registro.html" style="color: #0f2b5a;">Ir a Registrarme</a>';
+                mensaje.innerHTML = '⚠️ Esta CURP no está registrada. <br><a href="registro.html" style="color: #6B1D2F;">Ir a Registrarme</a>';
                 return;
             }
 
