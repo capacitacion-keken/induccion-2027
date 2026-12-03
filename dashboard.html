@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Seleccione el curso</title>
     <link rel="stylesheet" href="css/styles.css">
+    <link rel="icon" type="image/png" href="img/favicon.png">
 </head>
 <body>
     <header>
@@ -13,7 +14,7 @@
     </header>
     
     <main class="card" style="max-width: 800px;">
-        <p>Usuario: <strong id="curp-usuario"></strong></p>
+        <p style="font-size: 18px; margin-bottom: 15px;">Bienvenido(a), <strong id="curp-usuario" style="color: #6B1D2F;"></strong></p>
         
         <div class="grid-cursos">
             <!-- Tarjeta Bioseguridad -->
@@ -37,7 +38,7 @@
     </main>
 
     <script>
-        // 1. Proteger la página (si no hay sesión, pa' fuera)
+        // 1. Proteger la página
         const usuario = localStorage.getItem("usuario_actual");
         if (!usuario) {
             window.location.href = "index.html";
@@ -45,29 +46,25 @@
             document.getElementById("curp-usuario").textContent = usuario;
         }
 
-        // 2. Lógica de los dos intentos por curso (se reinician cada 48 horas)
+        // 2. Lógica de los dos intentos
         function verificarOportunidades() {
             const ahora = new Date().getTime();
-            const dosDias = 48 * 60 * 60 * 1000; // 48 horas en milisegundos
+            const dosDias = 48 * 60 * 60 * 1000; 
 
             ['bioseguridad', 'industrial'].forEach(curso => {
                 let registro = JSON.parse(localStorage.getItem(`oportunidades_${curso}_${usuario}`));
                 
                 if (!registro) {
-                    // Primera vez: se le dan 2 intentos y se guarda la fecha
                     registro = { intentos: 2, timestamp: ahora };
                     localStorage.setItem(`oportunidades_${curso}_${usuario}`, JSON.stringify(registro));
                 } else if (ahora - registro.timestamp > dosDias) {
-                    // Si pasaron más de 48 horas, se reinician a 2 intentos
                     registro = { intentos: 2, timestamp: ahora };
                     localStorage.setItem(`oportunidades_${curso}_${usuario}`, JSON.stringify(registro));
                 }
 
-                // Mostrar el número de intentos en la pantalla
                 const idElemento = curso === 'bioseguridad' ? 'oportunidades-bioseguridad' : 'oportunidades-industrial';
                 document.getElementById(idElemento).textContent = `Oportunidades restantes: ${registro.intentos}`;
                 
-                // Si ya no tiene intentos, deshabilitamos el botón
                 if (registro.intentos <= 0) {
                     const tarjeta = document.getElementById(idElemento).parentElement;
                     const btn = tarjeta.querySelector('.btn-seleccionar');
@@ -81,7 +78,6 @@
             });
         }
 
-        // Ejecutamos la función al cargar la página
         verificarOportunidades();
 
         // 3. Botón de cerrar sesión
