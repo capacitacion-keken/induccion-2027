@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seguridad Industrial</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="https://player.vimeo.com/api/player.js"></script>
+</head>
+<body>
+    <header>
+        <img src="img/logo.png" alt="Keken" class="logo-img">
+        <h1>Seguridad Industrial</h1>
+    </header>
+    
+    <main class="card" style="max-width: 800px;">
+        <h3>Video obligatorio</h3>
+        <p class="texto-aviso">⚠️ El botón "Ir al Formulario" se activará automáticamente cuando el video termine.</p>
+        
+        <div class="video-container">
+            <div id="vimeo-player"></div>
+        </div>
+
+        <div class="buttons" style="justify-content: space-between;">
+            <a href="dashboard.html" class="btn btn-secondary">← Volver al menú</a>
+            <a href="#" id="btn-formulario" class="btn btn-disabled" target="_self">Ir al Formulario</a>
+        </div>
+    </main>
+
+    <!-- Cargamos el JS con los datos específicos de este curso -->
+    <script>
+        const CURSO_CONFIG = {
+            tipo: 'industrial',
+            vimeoId: '1252231718',
+            formUrl: 'https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=EG2Sx-dOt0-b4iCx8QHgpZAGXzzRBjpPicg5SytJU3FUMlVaSjJYSEhSTEZZMzFYRlhKQVVOUzJCWC4u'
+        };
+    </script>
+    <script src="js/curso.js"></script>
+</body>
+</html>

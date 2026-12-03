@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selecciona la presentación</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header>
+        <img src="img/logo.png" alt="Keken" class="logo-img">
+        <h1>Selecciona la presentación</h1>
+    </header>
+    
+    <main class="card" style="max-width: 800px;">
+        <p>Usuario: <strong id="curp-usuario"></strong></p>
+        
+        <div class="grid-cursos">
+            <!-- Tarjeta Bioseguridad -->
+            <div class="tarjeta-curso">
+                <h3>Bioseguridad</h3>
+                <p class="oportunidades" id="oportunidades-bioseguridad">Oportunidades restantes: 2</p>
+                <a href="bioseguridad.html" class="btn btn-primary btn-seleccionar">Seleccionar</a>
+            </div>
+            
+            <!-- Tarjeta Seguridad Industrial -->
+            <div class="tarjeta-curso">
+                <h3>Seguridad Industrial</h3>
+                <p class="oportunidades" id="oportunidades-industrial">Oportunidades restantes: 2</p>
+                <a href="seguridad-industrial.html" class="btn btn-primary btn-seleccionar">Seleccionar</a>
+            </div>
+        </div>
+        
+        <div style="margin-top: 30px; display: flex; gap: 10px;">
+            <button id="btn-logout" class="btn btn-secondary">Cerrar sesión</button>
+        </div>
+    </main>
+
+    <script>
+        // 1. Proteger la página (si no hay sesión, pa' fuera)
+        const usuario = localStorage.getItem("usuario_actual");
+        if (!usuario) {
+            window.location.href = "index.html";
+        } else {
+            document.getElementById("curp-usuario").textContent = usuario;
+        }
+
+        // 2. Lógica de los dos intentos por curso (se reinician cada 48 horas)
+        function verificarOportunidades() {
+            const ahora = new Date().getTime();
+            const dosDias = 48 * 60 * 60 * 1000; // 48 horas en milisegundos
+
+            ['bioseguridad', 'industrial'].forEach(curso => {
+                let registro = JSON.parse(localStorage.getItem(`oportunidades_${curso}_${usuario}`));
+                
+                if (!registro) {
+                    // Primera vez: se le dan 2 intentos y se guarda la fecha
+                    registro = { intentos: 2, timestamp: ahora };
+                    localStorage.setItem(`oportunidades_${curso}_${usuario}`, JSON.stringify(registro));
+                } else if (ahora - registro.timestamp > dosDias) {
+                    // Si pasaron más de 48 horas, se reinician a 2 intentos
+                    registro = { intentos: 2, timestamp: ahora };
+                    localStorage.setItem(`oportunidades_${curso}_${usuario}`, JSON.stringify(registro));
+                }
+
+                // Mostrar el número de intentos en la pantalla
+                const idElemento = curso === 'bioseguridad' ? 'oportunidades-bioseguridad' : 'oportunidades-industrial';
+                document.getElementById(idElemento).textContent = `Oportunidades restantes: ${registro.intentos}`;
+                
+                // Si ya no tiene intentos, deshabilitamos el botón
+                if (registro.intentos <= 0) {
+                    const tarjeta = document.getElementById(idElemento).parentElement;
+                    const btn = tarjeta.querySelector('.btn-seleccionar');
+                    btn.textContent = "Sin oportunidades";
+                    btn.classList.remove('btn-primary');
+                    btn.classList.add('btn-secondary');
+                    btn.style.pointerEvents = "none";
+                    btn.style.opacity = "0.5";
+                    btn.style.cursor = "not-allowed";
+                }
+            });
+        }
+
+        // Ejecutamos la función al cargar la página
+        verificarOportunidades();
+
+        // 3. Botón de cerrar sesión
+        document.getElementById("btn-logout").addEventListener("click", () => {
+            localStorage.removeItem("usuario_actual");
+            window.location.href = "index.html";
+        });
+    </script>
+</body>
+</html>

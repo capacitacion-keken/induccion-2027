@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Sesión</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header>
+        <img src="img/logo.png" alt="Keken" class="logo-img">
+        <h1>Iniciar Sesión</h1>
+    </header>
+    <main class="card">
+        <form id="form-login">
+            <label for="curp">CURP:</label>
+            <input type="text" id="curp" maxlength="18" required>
+            
+            <label for="password">Contraseña:</label>
+            <input type="password" id="password" required>
+            
+            <div class="buttons">
+                <button type="submit" class="btn btn-primary">Iniciar Sesión</button>
+                <a href="index.html" class="btn btn-secondary">Volver</a>
+            </div>
+        </form>
+        <p id="mensaje"></p>
+    </main>
+    <script src="js/auth.js"></script>
+</body>
+</html>
